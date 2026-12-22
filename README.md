@@ -8,14 +8,15 @@ Automatically collects **MyWhoosh routes (with full gradient & climb profiles)**
 mywhooshinfo.com (public HTML + embedded Highcharts/map JSON)
        │
        ▼  GitHub Actions (daily missions/schedule + weekly full route profiles)
-GitHub Repo (data/missions.json, data/routes.csv, data/world_schedule.csv)
+GitHub Repo (data/missions.json, data/mission_events_7d.csv, data/routes.csv, data/world_schedule.csv)
        │
        ▼  Google Apps Script (apps_script/SyncMyWhooshSheet.gs)
 Google Sheet: "MyWhoosh Routes & Missions"
-  ├── Coach_Summary   (compact digest for Gemini)
-  ├── Missions        (active/upcoming missions + preserved User_Intent / My_Progress)
-  ├── Routes          (124+ routes with gradient breakdown, climbs, & W/kg durations)
-  └── World_Schedule  (Mon–Sun open worlds)
+  ├── Coach_Summary      (compact digest for Gemini)
+  ├── Missions           (active/upcoming missions + 7-day slot summary + User_Intent / My_Progress)
+  ├── Mission_Events_7d  (exact 7-day mission dates & times from MyWhooshInfo Future Events)
+  ├── Routes             (124+ routes with gradient breakdown, climbs, & W/kg durations)
+  └── World_Schedule     (Mon–Sun open worlds)
        │
        ▼  Attached alongside "Intervals.icu Training Log"
 Gemini App Coaching Skill

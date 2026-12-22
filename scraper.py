@@ -506,9 +506,11 @@ def scrape_missions(
                     if m_rew:
                         _add_reward(m_rew.group(1))
 
-        # Upcoming event timeslots
+        # Upcoming event timeslots listed directly on mission detail page (fallback/seed)
         upcoming_slots: list[str] = []
         ev_routes: list[str] = []
+        page_event_names: list[str] = []
+        page_raw_events: list[dict[str, Any]] = []
         ev_heading = m_soup.find("h2", string=re.compile(r"Upcoming events", re.I))
         if ev_heading:
             ev_table = ev_heading.find_next("table")
@@ -518,17 +520,39 @@ def scrape_missions(
                     if len(tds) < 3:
                         continue
                     dt_span = tds[0].find(attrs={"data-iso-datetime": True})
+                    ev_a = tds[1].find("a")
                     ev_name = clean_text(tds[1].get_text(" ", strip=True))
+                    ev_href = urljoin(BASE_URL, ev_a["href"]) if ev_a and ev_a.get("href") else ""
                     ev_route = clean_text(tds[2].get_text(" ", strip=True))
+                    ev_dist = parse_float(tds[3].get_text(" ", strip=True)) if len(tds) >= 4 else None
+                    ev_elev = parse_float(tds[4].get_text(" ", strip=True)) if len(tds) >= 5 else None
+                    if ev_name and ev_name not in page_event_names:
+                        page_event_names.append(ev_name)
                     if ev_route and ev_route not in ev_routes:
                         ev_routes.append(ev_route)
                     slot_time_str = clean_text(tds[0].get_text(" ", strip=True))
                     if dt_span:
+                        iso_str = str(dt_span["data-iso-datetime"])
                         try:
-                            dt = datetime.fromisoformat(dt_span["data-iso-datetime"])
+                            dt = datetime.fromisoformat(iso_str)
                             local_dt = dt.astimezone(target_tz)
                             tz_label = f"UTC{tz_offset_hours:+g}"
                             slot_time_str = f"{local_dt.strftime('%Y-%m-%d %H:%M')} ({tz_label})"
+                            if ev_href:
+                                page_raw_events.append(
+                                    {
+                                        "datetime_iso": iso_str,
+                                        "dt": dt,
+                                        "event_name": ev_name,
+                                        "world": "",
+                                        "route_name": ev_route,
+                                        "distance_km": ev_dist,
+                                        "elevation_m": int(round(ev_elev)) if ev_elev is not None else None,
+                                        "tags": "",
+                                        "event_url": ev_href,
+                                        "league": "",
+                                    }
+                                )
                         except Exception:
                             pass
                     upcoming_slots.append(f"{slot_time_str} - {ev_name} [{ev_route}]")
@@ -550,10 +574,15 @@ def scrape_missions(
                 "linked_routes": "; ".join(linked_routes),
                 "challenges_detail": " | ".join(challenges),
                 "upcoming_events_count": len(upcoming_slots),
-                "next_event_slots": " | ".join(upcoming_slots[:5]),
+                "daily_times_local": "",
+                "schedule_7d_window": "",
+                "next_event_slots": " | ".join(upcoming_slots[:8]),
                 "summary": " ".join(summary_parts)[:400],
                 "mission_url": m_url,
                 "last_synced_utc": now_iso,
+                "_challenges_list": challenges,
+                "_page_event_names": page_event_names,
+                "_page_raw_events": page_raw_events,
             }
         )
 
@@ -561,6 +590,302 @@ def scrape_missions(
     status_order = {"Ending Soon": 0, "Active": 1, "Upcoming": 2, "Expired": 3}
     missions.sort(key=lambda m: (status_order.get(m["status"], 9), m.get("end_date") or "9999-12-31"))
     return missions
+
+
+# ---------------------------------------------------------------------------
+# 4. Future Events (7-Day Mission Schedule from /events/future-events)
+# ---------------------------------------------------------------------------
+
+
+def _norm_key(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", text.lower()).strip()
+
+
+def _strip_stage_prefix(text: str) -> str:
+    return re.sub(r"^stage\s*\d+\s*[:\-–]\s*", "", text.strip(), flags=re.I).strip()
+
+
+def _parse_future_events_rows(html_text: str) -> list[dict[str, Any]]:
+    soup = BeautifulSoup(html_text, "html.parser")
+    rows_out: list[dict[str, Any]] = []
+    for tr in soup.select("table tbody tr"):
+        tds = tr.find_all("td")
+        if len(tds) < 8:
+            continue
+        dt_span = tds[0].find(attrs={"data-iso-date": True})
+        ev_a = tds[1].find("a")
+        if not dt_span or not ev_a:
+            continue
+        iso_str = str(dt_span["data-iso-date"])
+        try:
+            dt = datetime.fromisoformat(iso_str)
+        except ValueError:
+            continue
+
+        ev_name = clean_text(ev_a.get_text(" ", strip=True))
+        ev_url = urljoin(BASE_URL, ev_a.get("href", ""))
+        league = clean_text(tds[2].get_text(" ", strip=True))
+
+        route_cell_txt = clean_text(tds[3].get_text(" ", strip=True))
+        world_name = ""
+        route_name = route_cell_txt
+        if " - " in route_cell_txt:
+            world_name, route_name = [p.strip() for p in route_cell_txt.split(" - ", 1)]
+
+        dist_km = parse_float(tds[4].get_text(" ", strip=True))
+        elev_m = parse_float(tds[5].get_text(" ", strip=True))
+
+        tag_items: list[str] = []
+        for tip_el in tds[7].select("[data-bs-title]"):
+            t_val = clean_text(tip_el.get("data-bs-title"))
+            if t_val and t_val not in tag_items:
+                tag_items.append(t_val)
+        for badge_el in tds[7].select(".badge"):
+            b_val = clean_text(badge_el.get_text(" ", strip=True))
+            if b_val and b_val not in tag_items:
+                tag_items.append(b_val)
+
+        rows_out.append(
+            {
+                "datetime_iso": iso_str,
+                "dt": dt,
+                "event_name": ev_name,
+                "league": league,
+                "world": world_name,
+                "route_name": route_name,
+                "distance_km": dist_km,
+                "elevation_m": int(round(elev_m)) if elev_m is not None else None,
+                "tags": ", ".join(tag_items),
+                "event_url": ev_url,
+            }
+        )
+    return rows_out
+
+
+def _fetch_future_events_bisected(
+    session: requests.Session,
+    d_from: date,
+    d_to: date,
+    name_filter: str,
+    collected: dict[str, dict[str, Any]],
+) -> None:
+    """
+    Fetches /events/future-events for [d_from, d_to] + events_name=name_filter.
+    Because MyWhooshInfo caps each response at 50 rows without pagination, this
+    recursively bisects the date range whenever 50 rows are returned (and fetches
+    both ASC and DESC if a single day still reaches 50 rows).
+    """
+    params = {
+        "egc-e-filter[events_date][from]": d_from.isoformat(),
+        "egc-e-filter[events_date][to]": d_to.isoformat(),
+        "egc-e-filter[events_name]": name_filter,
+    }
+    query_str = "&".join(f"{requests.utils.quote(k)}={requests.utils.quote(v)}" for k, v in params.items())
+    url = f"{BASE_URL}/events/future-events?{query_str}"
+    rows = _parse_future_events_rows(fetch_html(session, url, delay=0.12))
+    for r in rows:
+        collected[r["event_url"]] = r
+
+    if len(rows) >= 50:
+        if d_from < d_to:
+            mid = d_from + timedelta(days=(d_to - d_from).days // 2)
+            _fetch_future_events_bisected(session, d_from, mid, name_filter, collected)
+            _fetch_future_events_bisected(session, mid + timedelta(days=1), d_to, name_filter, collected)
+        else:
+            desc_url = f"{url}&{requests.utils.quote('egc-e-sort[events_date]')}=DESC"
+            for r in _parse_future_events_rows(fetch_html(session, desc_url, delay=0.12)):
+                collected[r["event_url"]] = r
+
+
+def _build_mission_search_terms(missions: list[dict[str, Any]]) -> list[str]:
+    terms: list[str] = ["Mission"]
+
+    def _add(t: str) -> None:
+        cleaned = clean_text(t).strip(" -–:")
+        if len(cleaned) < 4:
+            return
+        low = cleaned.lower()
+        # Skip if an existing shorter term is already a substring of this term
+        for ex in terms:
+            if ex.lower() in low:
+                return
+        # Remove any existing longer terms that contain this new broader term
+        terms[:] = [ex for ex in terms if low not in ex.lower()]
+        terms.append(cleaned)
+
+    for m in missions:
+        title = m.get("mission_name", "")
+        stripped_title = re.sub(r"^mywhoosh\s+", "", _strip_stage_prefix(title), flags=re.I)
+        _add(stripped_title or title)
+
+        for ev_name in m.get("_page_event_names", []):
+            _add(_strip_stage_prefix(ev_name) or ev_name)
+
+        for ch in m.get("_challenges_list", []):
+            # Challenge bullets normally begin with "<Stage / Event Title> - <Dates / Route>"
+            head = re.split(r"\s+[-–]\s+", ch, maxsplit=1)[0]
+            _add(_strip_stage_prefix(head) or head)
+
+    return terms
+
+
+def _match_event_to_mission(ev: dict[str, Any], missions: list[dict[str, Any]]) -> dict[str, Any] | None:
+    # Exclude standard league events unless explicitly named a mission
+    ev_norm = _norm_key(ev["event_name"])
+    if ev.get("league") and "mission" not in ev_norm and "mission" not in ev["league"].lower():
+        return None
+
+    ev_stripped_norm = _norm_key(_strip_stage_prefix(ev["event_name"]))
+    ev_route_norm = _norm_key(ev.get("route_name", ""))
+
+    best_score = 0
+    best_mission: dict[str, Any] | None = None
+
+    for m in missions:
+        score = 0
+        m_norm = _norm_key(m["mission_name"])
+        m_stripped_norm = _norm_key(_strip_stage_prefix(m["mission_name"]))
+
+        # 1. Exact match against mission title or known page event names
+        page_norms = [_norm_key(x) for x in m.get("_page_event_names", [])]
+        if ev_norm == m_norm or ev_norm in page_norms:
+            score = max(score, 100)
+
+        # 2. Match against challenge stage titles (before " - ")
+        for ch in m.get("_challenges_list", []):
+            ch_head = re.split(r"\s+[-–]\s+", ch, maxsplit=1)[0]
+            ch_head_norm = _norm_key(ch_head)
+            ch_stripped_norm = _norm_key(_strip_stage_prefix(ch_head))
+            if ch_head_norm and ev_norm == ch_head_norm:
+                score = max(score, 98)
+            elif ch_head_norm and len(ch_head_norm) >= 8 and (ch_head_norm in ev_norm or ev_norm in ch_head_norm):
+                score = max(score, 88)
+            elif ch_stripped_norm and len(ch_stripped_norm) >= 6 and ch_stripped_norm == ev_stripped_norm:
+                # Only boost stripped match when stage numbers don't conflict
+                ev_stage_m = re.match(r"^stage\s*(\d+)", ev["event_name"], re.I)
+                m_stage_m = re.match(r"^stage\s*(\d+)", m["mission_name"], re.I)
+                if not (ev_stage_m and m_stage_m and ev_stage_m.group(1) != m_stage_m.group(1)):
+                    score = max(score, 85)
+
+        # 3. Substring match on mission title (respecting stage number if mission is per-stage)
+        if score < 85 and m_stripped_norm and len(m_stripped_norm) >= 6 and m_stripped_norm in ev_norm:
+            ev_stage_m = re.match(r"^stage\s*(\d+)", ev["event_name"], re.I)
+            m_stage_m = re.match(r"^stage\s*(\d+)", m["mission_name"], re.I)
+            if not (ev_stage_m and m_stage_m and ev_stage_m.group(1) != m_stage_m.group(1)):
+                score = max(score, 82)
+
+        # Route confirmation bonus
+        if score >= 80 and ev_route_norm:
+            m_routes_blob = _norm_key(m.get("linked_routes", "") + " " + m.get("challenges_detail", ""))
+            if ev_route_norm in m_routes_blob:
+                score += 5
+
+        if score > best_score:
+            best_score = score
+            best_mission = m
+
+    if best_score >= 80 and best_mission is not None:
+        return best_mission
+
+    # Fallback: keep any un-matched event that explicitly says "mission"
+    if "mission" in ev_norm:
+        return {"mission_slug": "unlisted-mission", "mission_name": ev["event_name"]}
+
+    return None
+
+
+def scrape_future_mission_events_7d(
+    session: requests.Session,
+    missions: list[dict[str, Any]],
+    tz_offset_hours: float = 8.0,
+    future_days: int = 7,
+) -> list[dict[str, Any]]:
+    """
+    Scrapes /events/future-events for all mission timeslots from current extraction
+    timestamp up to `future_days` days in the future (inclusive of day +future_days in local TZ),
+    and enriches `missions` in-place with 7-day counts, recurring daily local times, and slots.
+    """
+    target_tz = timezone(timedelta(hours=tz_offset_hours))
+    server_gst = timezone(timedelta(hours=4))  # MyWhooshInfo filter[events_date] uses +04:00
+    tz_label = f"UTC{tz_offset_hours:+g}"
+
+    now_local = datetime.now(target_tz)
+    end_local = datetime.combine(
+        now_local.date() + timedelta(days=future_days),
+        datetime.max.time().replace(microsecond=0),
+        tzinfo=target_tz,
+    )
+
+    gst_from = now_local.astimezone(server_gst).date()
+    gst_to = end_local.astimezone(server_gst).date()
+
+    search_terms = _build_mission_search_terms(missions)
+    print(f"  Querying /events/future-events ({gst_from} -> {gst_to}) for terms: {search_terms}")
+
+    raw_by_url: dict[str, dict[str, Any]] = {}
+    for term in search_terms:
+        _fetch_future_events_bisected(session, gst_from, gst_to, term, raw_by_url)
+
+    # Merge any future events listed directly on mission detail pages if missing
+    for m in missions:
+        for pev in m.get("_page_raw_events", []):
+            if pev["event_url"] not in raw_by_url:
+                raw_by_url[pev["event_url"]] = pev
+
+    matched_events: list[dict[str, Any]] = []
+    events_by_mission: dict[str, list[dict[str, Any]]] = {m["mission_slug"]: [] for m in missions}
+
+    for ev in raw_by_url.values():
+        local_dt = ev["dt"].astimezone(target_tz)
+        if local_dt < now_local or local_dt > end_local:
+            continue
+        matched_m = _match_event_to_mission(ev, missions)
+        if not matched_m:
+            continue
+
+        m_slug = matched_m["mission_slug"]
+        m_name = matched_m["mission_name"]
+        record = {
+            "date_local": local_dt.strftime("%Y-%m-%d"),
+            "day_of_week": local_dt.strftime("%a"),
+            "time_local": local_dt.strftime("%H:%M"),
+            "datetime_local": f"{local_dt.strftime('%Y-%m-%d %H:%M')} ({tz_label})",
+            "mission_name": m_name,
+            "mission_slug": m_slug,
+            "event_name": ev["event_name"],
+            "world": ev.get("world", ""),
+            "route_name": ev.get("route_name", ""),
+            "distance_km": ev.get("distance_km"),
+            "elevation_m": ev.get("elevation_m"),
+            "tags": ev.get("tags", ""),
+            "event_url": ev["event_url"],
+            "datetime_iso": ev["datetime_iso"],
+            "_sort_ts": local_dt.timestamp(),
+        }
+        matched_events.append(record)
+        events_by_mission.setdefault(m_slug, []).append(record)
+
+    matched_events.sort(key=lambda x: (x["_sort_ts"], x["mission_name"], x["event_name"]))
+
+    # Enrich each mission row with 7-day schedule summary from Future Events
+    for m in missions:
+        m_evs = sorted(events_by_mission.get(m["mission_slug"], []), key=lambda x: x["_sort_ts"])
+        if m_evs:
+            distinct_times = sorted({e["time_local"] for e in m_evs})
+            m["upcoming_events_count"] = len(m_evs)
+            m["daily_times_local"] = f"{', '.join(distinct_times)} ({tz_label})"
+            m["schedule_7d_window"] = f"{m_evs[0]['datetime_local']} -> {m_evs[-1]['datetime_local']}"
+            m["next_event_slots"] = " | ".join(
+                f"{e['datetime_local']} - {e['event_name']} [{e['route_name']}]" for e in m_evs[:8]
+            )
+        # Clean up internal helper keys before JSON serialization
+        for k in ("_challenges_list", "_page_event_names", "_page_raw_events"):
+            m.pop(k, None)
+
+    for rec in matched_events:
+        rec.pop("_sort_ts", None)
+
+    return matched_events
 
 
 # ---------------------------------------------------------------------------
@@ -586,6 +911,7 @@ def write_json(path: Path, payload: Any) -> None:
 def write_coach_brief(
     path: Path,
     missions: list[dict[str, Any]],
+    mission_events_7d: list[dict[str, Any]],
     world_schedule: list[dict[str, Any]],
     routes: list[dict[str, Any]],
 ) -> None:
@@ -612,22 +938,39 @@ def write_coach_brief(
                 lines.append(f"- **Routes:** {m['linked_routes']}")
             if m["challenges_detail"]:
                 lines.append(f"- **Stages / Challenges:** {m['challenges_detail']}")
+            lines.append(f"- **Scheduled Slots (Next 7 Days):** {m['upcoming_events_count']}")
+            if m.get("daily_times_local"):
+                lines.append(f"- **Daily Slot Times:** {m['daily_times_local']}")
+            if m.get("schedule_7d_window"):
+                lines.append(f"- **7-Day Slot Window:** {m['schedule_7d_window']}")
             if m["next_event_slots"]:
-                lines.append(f"- **Next Scheduled Slots:** {m['next_event_slots']}")
+                lines.append(f"- **Next Departures:** {m['next_event_slots']}")
             lines.append(f"- **Details:** {m['mission_url']}")
             lines.append("")
 
-    lines.extend(["## 2. Weekly World Schedule", "", "| World | Open Days |", "| :--- | :--- |"])
+    lines.extend(
+        [
+            f"## 2. Mission Events Schedule — Next 7 Days ({len(mission_events_7d)} Slots)",
+            "",
+            "Full chronological mission timeslots from `/events/future-events` are stored in "
+            "`mission_events_7d.csv` / the `Mission_Events_7d` sheet tab.",
+            "",
+            "## 3. Weekly World Schedule",
+            "",
+            "| World | Open Days |",
+            "| :--- | :--- |",
+        ]
+    )
     for w in world_schedule:
         lines.append(f"| {w['world']} | {w['open_days']} |")
 
     lines.extend(
         [
             "",
-            f"## 3. Routes Summary ({len(routes)} Free-Ride Routes)",
+            f"## 4. Routes Summary ({len(routes)} Free-Ride Routes)",
             "",
             "Full route profiles (gradient distribution, climb categories, and sample W/kg durations) "
-            "are stored in `routes.csv` / the `MW_Routes` sheet tab.",
+            "are stored in `routes.csv` / the `Routes` sheet tab.",
             "",
         ]
     )
@@ -673,10 +1016,29 @@ MISSION_FIELDS = [
     "linked_routes",
     "challenges_detail",
     "upcoming_events_count",
+    "daily_times_local",
+    "schedule_7d_window",
     "next_event_slots",
     "summary",
     "mission_url",
     "last_synced_utc",
+]
+
+MISSION_EVENT_7D_FIELDS = [
+    "date_local",
+    "day_of_week",
+    "time_local",
+    "datetime_local",
+    "mission_name",
+    "mission_slug",
+    "event_name",
+    "world",
+    "route_name",
+    "distance_km",
+    "elevation_m",
+    "tags",
+    "event_url",
+    "datetime_iso",
 ]
 
 
@@ -685,6 +1047,7 @@ def main() -> None:
     parser.add_argument("--mode", choices=["all", "daily", "routes", "missions"], default="all")
     parser.add_argument("--out-dir", type=Path, default=Path("data"))
     parser.add_argument("--tz-offset", type=float, default=8.0, help="Timezone offset in hours (default: +8 MYT)")
+    parser.add_argument("--future-days", type=int, default=7, help="Future events lookahead in days (default: 7)")
     parser.add_argument("--workers", type=int, default=4, help="Concurrent route profile workers (keep modest: 2-4)")
     parser.add_argument("--route-limit", type=int, default=None, help="Optional limit for quick testing")
     args = parser.parse_args()
@@ -694,7 +1057,7 @@ def main() -> None:
     session = make_session()
 
     # Always refresh world schedule (1 fast request)
-    print("[1/3] Fetching world schedule...")
+    print("[1/4] Fetching world schedule...")
     world_schedule = scrape_world_schedule(session)
     write_csv(out_dir / "world_schedule.csv", world_schedule, WORLD_FIELDS)
     write_json(out_dir / "world_schedule.json", world_schedule)
@@ -705,21 +1068,37 @@ def main() -> None:
         ws_map[w["world_slug"].lower()] = w["open_days"]
         ws_map[w["world"].lower()] = w["open_days"]
 
-    # Missions
+    # Missions + 7-Day Future Events Schedule
     missions_path = out_dir / "missions.json"
+    mission_events_path = out_dir / "mission_events_7d.json"
     if args.mode in ("all", "daily", "missions"):
-        print("[2/3] Fetching active & upcoming missions...")
+        print("[2/4] Fetching active & upcoming missions...")
         missions = scrape_missions(session, tz_offset_hours=args.tz_offset, include_expired=False)
+        print(f"[3/4] Fetching mission dates & times from /events/future-events (today + {args.future_days} days)...")
+        mission_events_7d = scrape_future_mission_events_7d(
+            session,
+            missions,
+            tz_offset_hours=args.tz_offset,
+            future_days=args.future_days,
+        )
         write_csv(out_dir / "missions.csv", missions, MISSION_FIELDS)
         write_json(missions_path, missions)
-        print(f"  Saved {len(missions)} active/upcoming missions.")
+        write_csv(out_dir / "mission_events_7d.csv", mission_events_7d, MISSION_EVENT_7D_FIELDS)
+        write_json(mission_events_path, mission_events_7d)
+        print(
+            f"  Saved {len(missions)} active/upcoming missions and "
+            f"{len(mission_events_7d)} scheduled mission timeslots."
+        )
     else:
         missions = json.loads(missions_path.read_text(encoding="utf-8")) if missions_path.exists() else []
+        mission_events_7d = (
+            json.loads(mission_events_path.read_text(encoding="utf-8")) if mission_events_path.exists() else []
+        )
 
     # Routes
     routes_path = out_dir / "routes.json"
     if args.mode in ("all", "routes"):
-        print("[3/3] Fetching routes and detailed elevation/gradient profiles...")
+        print("[4/4] Fetching routes and detailed elevation/gradient profiles...")
         routes = scrape_all_routes(session, ws_map, max_workers=args.workers, limit=args.route_limit)
         write_csv(out_dir / "routes.csv", routes, ROUTE_FIELDS)
         write_json(routes_path, routes)
@@ -729,12 +1108,16 @@ def main() -> None:
         # Update open_days in cached routes if schedule changed
         if routes and ws_map:
             for r in routes:
-                r["open_days"] = ws_map.get(r.get("world_slug", "").lower()) or ws_map.get(r.get("world", "").lower()) or r.get("open_days", "")
+                r["open_days"] = (
+                    ws_map.get(r.get("world_slug", "").lower())
+                    or ws_map.get(r.get("world", "").lower())
+                    or r.get("open_days", "")
+                )
             write_csv(out_dir / "routes.csv", routes, ROUTE_FIELDS)
             write_json(routes_path, routes)
 
     # Generate concise Markdown brief
-    write_coach_brief(out_dir / "mywhoosh_coach_brief.md", missions, world_schedule, routes)
+    write_coach_brief(out_dir / "mywhoosh_coach_brief.md", missions, mission_events_7d, world_schedule, routes)
     print("Done! Outputs written to:", out_dir.resolve())
 
 

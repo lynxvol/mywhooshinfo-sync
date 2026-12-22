@@ -1,5 +1,5 @@
 # MyWhooshInfo Coach Data Brief
-_Last synced: 2026-12-22 08:14 UTC | Source: https://mywhooshinfo.com/_
+_Last synced: 2026-12-22 08:52 UTC | Source: https://mywhooshinfo.com/_
 
 ## 1. Active & Upcoming Missions
 
@@ -8,7 +8,10 @@ _Last synced: 2026-12-22 08:14 UTC | Source: https://mywhooshinfo.com/_
 - **Rewards:** AHRC Mission Badge; AHRC Jersey NO:1 (white); AHRC – Wheelset; AHRC Shoes
 - **Routes:** Area 52; Desert Pearls; Bruges; Paris Classic; Limmat Loop
 - **Stages / Challenges:** Stage 1: Clock In AHRC - 13th - 22nd November - Switzerland / Limmat Loop (17.6km) | Stage 2: Before the World Wakes AHRC - 23rd – 29th November - Belgium / Bruges (2 laps/21km) | Stage 3: The Long Way Home AHRC - 30th – 6th December - Arabia / Desert Pearls (24.2km) | Stage 4: The Night Shift AHRC - 7th – 13th December - California / Area 52 (21.8km) | Stage 5: The Last Orders Ride AHRC - 14th – 20th December - France / Paris Classics (18.6km)
-- **Next Scheduled Slots:** 2026-12-22 17:30 (UTC+8) - Stage 4: The Night Shift AHRC [Area 52] | 2026-12-22 17:30 (UTC+8) - Stage 3: The Long Way Home AHRC [Desert Pearls] | 2026-12-22 17:30 (UTC+8) - Stage 2: Before the World Wakes AHRC [Bruges] | 2026-12-22 17:30 (UTC+8) - Stage 5: The Last Orders Ride AHRC [Paris Classic] | 2026-12-22 17:30 (UTC+8) - Stage 1: Clock In AHRC [Limmat Loop]
+- **Scheduled Slots (Next 7 Days):** 60
+- **Daily Slot Times:** 02:30, 05:30, 08:30, 11:30, 14:30, 17:30, 20:30, 23:30 (UTC+8)
+- **7-Day Slot Window:** 2026-12-22 17:30 (UTC+8) -> 2026-12-24 02:30 (UTC+8)
+- **Next Departures:** 2026-12-22 17:30 (UTC+8) - Stage 4: The Night Shift AHRC [Area 52] | 2026-12-22 17:30 (UTC+8) - Stage 3: The Long Way Home AHRC [Desert Pearls] | 2026-12-22 17:30 (UTC+8) - Stage 2: Before the World Wakes AHRC [Bruges] | 2026-12-22 17:30 (UTC+8) - Stage 5: The Last Orders Ride AHRC [Paris Classic] | 2026-12-22 17:30 (UTC+8) - Stage 1: Clock In AHRC [Limmat Loop] | 2026-12-22 20:30 (UTC+8) - Stage 4: The Night Shift AHRC [Area 52] | 2026-12-22 20:30 (UTC+8) - Stage 3: The Long Way Home AHRC [Desert Pearls] | 2026-12-22 20:30 (UTC+8) - Stage 2: Before the World Wakes AHRC [Bruges]
 - **Details:** https://mywhooshinfo.com/events/mission/mywhoosh-anti-social-hours-club
 
 ### Stage 1 - Specialized Mission (Ending Soon)
@@ -16,6 +19,10 @@ _Last synced: 2026-12-22 08:14 UTC | Source: https://mywhooshinfo.com/_
 - **Rewards:** Specialized Torch Lace shoes
 - **Routes:** Mount Grizzly, 20.15km, 165m
 - **Stages / Challenges:** Stage 1 - Specialized Mission - California: Mount Grizzly, 20.15km, 165m - unlocks the Specialized Torch Lace shoes
+- **Scheduled Slots (Next 7 Days):** 44
+- **Daily Slot Times:** 02:30, 05:30, 08:30, 11:30, 14:30, 17:30, 20:30, 23:30 (UTC+8)
+- **7-Day Slot Window:** 2026-12-22 17:30 (UTC+8) -> 2026-12-28 02:30 (UTC+8)
+- **Next Departures:** 2026-12-22 17:30 (UTC+8) - Stage 1: Specialized Mission [Mount Grizzly] | 2026-12-22 20:30 (UTC+8) - Stage 1: Specialized Mission [Mount Grizzly] | 2026-12-22 23:30 (UTC+8) - Stage 1: Specialized Mission [Mount Grizzly] | 2026-12-23 02:30 (UTC+8) - Stage 1: Specialized Mission [Mount Grizzly] | 2026-12-23 05:30 (UTC+8) - Stage 1: Specialized Mission [Mount Grizzly] | 2026-12-23 08:30 (UTC+8) - Stage 1: Specialized Mission [Mount Grizzly] | 2026-12-23 11:30 (UTC+8) - Stage 1: Specialized Mission [Mount Grizzly] | 2026-12-23 14:30 (UTC+8) - Stage 1: Specialized Mission [Mount Grizzly]
 - **Details:** https://mywhooshinfo.com/events/mission/stage-1-specialized-mission
 
 ### Stage 2 - Specialized Mission (Upcoming)
@@ -23,7 +30,10 @@ _Last synced: 2026-12-22 08:14 UTC | Source: https://mywhooshinfo.com/_
 - **Rewards:** Specialized Prevail helmet
 - **Routes:** Bhutan Outer Loop, 22.8km, 370m
 - **Stages / Challenges:** Stage 2 - Specialized Mission - Bhutan: Bhutan Outer Loop, 22.8km, 370m - unlocks the Specialized Prevail helmet
-- **Next Scheduled Slots:** 2026-12-28 14:30 (UTC+8) - Stage 2: Specialized Mission [Bhutan Outer Loop] | 2026-12-28 17:30 (UTC+8) - Stage 2: Specialized Mission [Bhutan Outer Loop] | 2026-12-28 20:30 (UTC+8) - Stage 2: Specialized Mission [Bhutan Outer Loop] | 2026-12-28 23:30 (UTC+8) - Stage 2: Specialized Mission [Bhutan Outer Loop] | 2026-12-29 02:30 (UTC+8) - Stage 2: Specialized Mission [Bhutan Outer Loop]
+- **Scheduled Slots (Next 7 Days):** 12
+- **Daily Slot Times:** 02:30, 05:30, 08:30, 11:30, 14:30, 17:30, 20:30, 23:30 (UTC+8)
+- **7-Day Slot Window:** 2026-12-28 14:30 (UTC+8) -> 2026-12-29 23:30 (UTC+8)
+- **Next Departures:** 2026-12-28 14:30 (UTC+8) - Stage 2: Specialized Mission [Bhutan Outer Loop] | 2026-12-28 17:30 (UTC+8) - Stage 2: Specialized Mission [Bhutan Outer Loop] | 2026-12-28 20:30 (UTC+8) - Stage 2: Specialized Mission [Bhutan Outer Loop] | 2026-12-28 23:30 (UTC+8) - Stage 2: Specialized Mission [Bhutan Outer Loop] | 2026-12-29 02:30 (UTC+8) - Stage 2: Specialized Mission [Bhutan Outer Loop] | 2026-12-29 05:30 (UTC+8) - Stage 2: Specialized Mission [Bhutan Outer Loop] | 2026-12-29 08:30 (UTC+8) - Stage 2: Specialized Mission [Bhutan Outer Loop] | 2026-12-29 11:30 (UTC+8) - Stage 2: Specialized Mission [Bhutan Outer Loop]
 - **Details:** https://mywhooshinfo.com/events/mission/stage-2-specialized-mission
 
 ### Stage 3- Specialized Mission (Upcoming)
@@ -31,9 +41,14 @@ _Last synced: 2026-12-22 08:14 UTC | Source: https://mywhooshinfo.com/_
 - **Rewards:** Specialized S-Works Aethos (all three stages completed)
 - **Routes:** Col du Galibier, 36.3km, 758m
 - **Stages / Challenges:** Stage 3 - Specialized Mission - France: Col du Galibier, 36.3km, 758m - complete all three stages to unlock the Specialized S-Works Aethos
+- **Scheduled Slots (Next 7 Days):** 0
 - **Details:** https://mywhooshinfo.com/events/mission/stage-3-specialized-mission
 
-## 2. Weekly World Schedule
+## 2. Mission Events Schedule — Next 7 Days (116 Slots)
+
+Full chronological mission timeslots from `/events/future-events` are stored in `mission_events_7d.csv` / the `Mission_Events_7d` sheet tab.
+
+## 3. Weekly World Schedule
 
 | World | Open Days |
 | :--- | :--- |
@@ -58,6 +73,6 @@ _Last synced: 2026-12-22 08:14 UTC | Source: https://mywhooshinfo.com/_
 | Bled | Mon, Tue, Wed, Thu, Fri, Sat, Sun |
 | UCI 2026 | Fri, Sat |
 
-## 3. Routes Summary (124 Free-Ride Routes)
+## 4. Routes Summary (124 Free-Ride Routes)
 
-Full route profiles (gradient distribution, climb categories, and sample W/kg durations) are stored in `routes.csv` / the `MW_Routes` sheet tab.
+Full route profiles (gradient distribution, climb categories, and sample W/kg durations) are stored in `routes.csv` / the `Routes` sheet tab.
