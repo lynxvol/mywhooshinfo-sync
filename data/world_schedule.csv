@@ -1,0 +1,21 @@
+world,world_slug,open_days,open_today,mon,tue,wed,thu,fri,sat,sun
+Arabia,arabia,"Tue, Thu, Fri",Yes,No,Yes,No,Yes,Yes,No,No
+Australia,australia,Fri,No,No,No,No,No,Yes,No,No
+Colombia,colombia,"Mon, Sun",No,Yes,No,No,No,No,No,Yes
+Belgium,belgium,"Mon, Tue, Fri",Yes,Yes,Yes,No,No,Yes,No,No
+Alula,alula,"Thu, Sun",No,No,No,No,Yes,No,No,Yes
+Endurance Climb,endurance-climb,"Sat, Sun",No,No,No,No,No,No,Yes,Yes
+UCI 2025,uci-2025,Always / Event-based,No,No,No,No,No,No,No,No
+Hudayriyat,hudayriyat,"Mon, Tue, Wed, Thu, Fri, Sat, Sun",Yes,Yes,Yes,Yes,Yes,Yes,Yes,Yes
+California,california,"Tue, Thu",Yes,No,Yes,No,Yes,No,No,No
+Mywhoosh World,mywhoosh-world,Wed,No,No,No,Yes,No,No,No,No
+Switzerland,switzerland,"Mon, Wed, Fri, Sat",No,Yes,No,Yes,No,Yes,Yes,No
+Japan,japan,"Sat, Sun",No,No,No,No,No,No,Yes,Yes
+Supertri,supertri,"Tue, Wed",Yes,No,Yes,Yes,No,No,No,No
+UCI 2024,uci-2024,Always / Event-based,No,No,No,No,No,No,No,No
+Canada,canada,"Mon, Thu",No,Yes,No,No,Yes,No,No,No
+Bhutan,bhutan,"Wed, Fri, Sun",No,No,No,Yes,No,Yes,No,Yes
+France,france,"Mon, Tue, Thu, Sat",Yes,Yes,Yes,No,Yes,No,Yes,No
+Lebanon,lebanon,"Mon, Wed, Thu, Sat, Sun",No,Yes,No,Yes,Yes,No,Yes,Yes
+Bled,bled,"Mon, Tue, Wed, Thu, Fri, Sat, Sun",Yes,Yes,Yes,Yes,Yes,Yes,Yes,Yes
+UCI 2026,uci-2026,"Fri, Sat",No,No,No,No,No,Yes,Yes,No

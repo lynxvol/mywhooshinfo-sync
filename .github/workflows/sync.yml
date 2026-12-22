@@ -1,0 +1,70 @@
+name: Sync MyWhooshInfo Data
+
+on:
+  schedule:
+    # Daily at 00:00 UTC (08:00 MYT): refresh active/upcoming missions & world schedule
+    - cron: "0 0 * * *"
+    # Weekly on Sunday at 00:30 UTC (08:30 MYT): full refresh of all route profiles
+    - cron: "30 0 * * 0"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Sync mode ('daily' = missions + world schedule, 'all' = also refresh all route profiles)"
+        required: true
+        default: "all"
+        type: choice
+        options:
+          - daily
+          - all
+      tz_offset:
+        description: "Timezone offset in hours for event slots (e.g., 8 for UTC+8 Malaysia)"
+        required: false
+        default: "8"
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run MyWhooshInfo collector
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          SCHEDULE_CRON: ${{ github.event.schedule }}
+          INPUT_MODE: ${{ inputs.mode }}
+          INPUT_TZ: ${{ inputs.tz_offset }}
+        run: |
+          MODE="daily"
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ -n "$INPUT_MODE" ]; then
+            MODE="$INPUT_MODE"
+          elif [ "$SCHEDULE_CRON" = "30 0 * * 0" ]; then
+            MODE="all"
+          fi
+          TZ_OFFSET="${INPUT_TZ:-8}"
+          echo "Running scraper in mode=$MODE with tz_offset=$TZ_OFFSET"
+          python scraper.py --mode "$MODE" --tz-offset "$TZ_OFFSET" --workers 4
+
+      - name: Commit updated data files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then
+            echo "No data changes to commit."
+          else
+            git commit -m "chore(data): sync MyWhooshInfo routes & missions [$(date -u +'%Y-%m-%d')]"
+            git push
+          fi
