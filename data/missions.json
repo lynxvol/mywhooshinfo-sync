@@ -1,43 +1,23 @@
 [
   {
-    "mission_slug": "mywhoosh-anti-social-hours-club",
-    "mission_name": "MyWhoosh Anti-Social Hours Club",
-    "status": "Ending Soon",
-    "from_date": "2026-11-13",
-    "end_date": "2026-12-25",
-    "days_remaining": 0,
-    "starts_in_days": 0,
-    "stage_count": 5,
-    "rewards": "AHRC Mission Badge; AHRC Jersey NO:1 (white); AHRC – Wheelset; AHRC Shoes",
-    "linked_routes": "",
-    "challenges_detail": "Stage 1: Clock In AHRC - 13th - 22nd November - Switzerland / Limmat Loop (17.6km) | Stage 2: Before the World Wakes AHRC - 23rd – 29th November - Belgium / Bruges (2 laps/21km) | Stage 3: The Long Way Home AHRC - 30th – 6th December - Arabia / Desert Pearls (24.2km) | Stage 4: The Night Shift AHRC - 7th – 13th December - California / Area 52 (21.8km) | Stage 5: The Last Orders Ride AHRC - 14th – 20th December - France / Paris Classics (18.6km)",
-    "upcoming_events_count": 0,
-    "daily_times_local": "",
-    "schedule_7d_window": "",
-    "next_event_slots": "",
-    "summary": "⚠️ We have created some additions events for all 5 stages, these will be available on Monday and Tuesday only so if like me you missed an event please use these two days to get them complete. The MyWhoosh Anti-Social Hours Ride Club celebrates riders who make time to ride around real life. For Five weeks, the community comes together for a different weekly ride, collecting Vault keys and working t",
-    "mission_url": "https://mywhooshinfo.com/events/mission/mywhoosh-anti-social-hours-club",
-    "last_synced_utc": "2026-12-25T03:47:48Z"
-  },
-  {
     "mission_slug": "stage-1-specialized-mission",
     "mission_name": "Stage 1 - Specialized Mission",
     "status": "Ending Soon",
     "from_date": "2026-12-21",
     "end_date": "2026-12-28",
-    "days_remaining": 3,
+    "days_remaining": 2,
     "starts_in_days": 0,
     "stage_count": 1,
     "rewards": "Specialized Torch Lace shoes",
     "linked_routes": "Mount Grizzly, 20.15km, 165m",
     "challenges_detail": "Stage 1 - Specialized Mission - California: Mount Grizzly, 20.15km, 165m - unlocks the Specialized Torch Lace shoes",
-    "upcoming_events_count": 21,
+    "upcoming_events_count": 13,
     "daily_times_local": "02:30, 05:30, 08:30, 11:30, 14:30, 17:30, 20:30, 23:30 (UTC+8)",
-    "schedule_7d_window": "2026-12-25 14:30 (UTC+8) -> 2026-12-28 02:30 (UTC+8)",
-    "next_event_slots": "2026-12-25 14:30 (UTC+8) - Stage 1: Specialized Mission [Mount Grizzly] | 2026-12-25 17:30 (UTC+8) - Stage 1: Specialized Mission [Mount Grizzly] | 2026-12-25 20:30 (UTC+8) - Stage 1: Specialized Mission [Mount Grizzly] | 2026-12-25 23:30 (UTC+8) - Stage 1: Specialized Mission [Mount Grizzly] | 2026-12-26 02:30 (UTC+8) - Stage 1: Specialized Mission [Mount Grizzly] | 2026-12-26 05:30 (UTC+8) - Stage 1: Specialized Mission [Mount Grizzly] | 2026-12-26 08:30 (UTC+8) - Stage 1: Specialized Mission [Mount Grizzly] | 2026-12-26 11:30 (UTC+8) - Stage 1: Specialized Mission [Mount Grizzly]",
+    "schedule_7d_window": "2026-12-26 14:30 (UTC+8) -> 2026-12-28 02:30 (UTC+8)",
+    "next_event_slots": "2026-12-26 14:30 (UTC+8) - Stage 1: Specialized Mission [Mount Grizzly] | 2026-12-26 17:30 (UTC+8) - Stage 1: Specialized Mission [Mount Grizzly] | 2026-12-26 20:30 (UTC+8) - Stage 1: Specialized Mission [Mount Grizzly] | 2026-12-26 23:30 (UTC+8) - Stage 1: Specialized Mission [Mount Grizzly] | 2026-12-27 02:30 (UTC+8) - Stage 1: Specialized Mission [Mount Grizzly] | 2026-12-27 05:30 (UTC+8) - Stage 1: Specialized Mission [Mount Grizzly] | 2026-12-27 08:30 (UTC+8) - Stage 1: Specialized Mission [Mount Grizzly] | 2026-12-27 11:30 (UTC+8) - Stage 1: Specialized Mission [Mount Grizzly]",
     "summary": "Get your Specialized Climbers Challenge underway in California and unlock the Specialized Torch Lace shoes by completing Stage 1. It is the first of three stages, with the climbing building all the way to the Col du Galibier. Route: Mount Grizzly, 20.15km, 165m We've teamed up with Specialized to bring you the Specialized Climbers Challenge, running from 21 December to 17 January across California",
     "mission_url": "https://mywhooshinfo.com/events/mission/stage-1-specialized-mission",
-    "last_synced_utc": "2026-12-25T03:47:48Z"
+    "last_synced_utc": "2026-12-26T03:45:59Z"
   },
   {
     "mission_slug": "mywhoosh-300",
@@ -45,7 +25,7 @@
     "status": "Ending Soon",
     "from_date": "2026-12-24",
     "end_date": "2027-01-01",
-    "days_remaining": 7,
+    "days_remaining": 6,
     "starts_in_days": 0,
     "stage_count": 1,
     "rewards": "MyWhoosh 300 2026 mission badge. -",
@@ -57,7 +37,7 @@
     "next_event_slots": "",
     "summary": "Ride 300 km on MyWhoosh between 24 and 31 December and earn a new in-game badge. Eight days, any route, any pace: every kilometre counts. How to get there Worth joining Full details on MyWhoosh",
     "mission_url": "https://mywhooshinfo.com/events/mission/mywhoosh-300",
-    "last_synced_utc": "2026-12-25T03:47:48Z"
+    "last_synced_utc": "2026-12-26T03:45:59Z"
   },
   {
     "mission_slug": "mywhoosh-500",
@@ -65,7 +45,7 @@
     "status": "Ending Soon",
     "from_date": "2026-12-24",
     "end_date": "2027-01-01",
-    "days_remaining": 7,
+    "days_remaining": 6,
     "starts_in_days": 0,
     "stage_count": 1,
     "rewards": "MyWhoosh 500 2026 mission badge. -",
@@ -77,7 +57,7 @@
     "next_event_slots": "",
     "summary": "Ride 500 km on MyWhoosh between 24 and 31 December and earn a new in-game badge. Eight days, any route, any pace: every kilometre counts. How to get there Worth joining Full details on MyWhoosh",
     "mission_url": "https://mywhooshinfo.com/events/mission/mywhoosh-500",
-    "last_synced_utc": "2026-12-25T03:47:48Z"
+    "last_synced_utc": "2026-12-26T03:45:59Z"
   },
   {
     "mission_slug": "stage-2-specialized-mission",
@@ -85,19 +65,19 @@
     "status": "Upcoming",
     "from_date": "2026-12-28",
     "end_date": "2027-01-04",
-    "days_remaining": 10,
-    "starts_in_days": 3,
+    "days_remaining": 9,
+    "starts_in_days": 2,
     "stage_count": 1,
     "rewards": "Specialized Prevail helmet",
     "linked_routes": "Bhutan Outer Loop, 22.8km, 370m",
     "challenges_detail": "Stage 2 - Specialized Mission - Bhutan: Bhutan Outer Loop, 22.8km, 370m - unlocks the Specialized Prevail helmet",
-    "upcoming_events_count": 36,
+    "upcoming_events_count": 44,
     "daily_times_local": "02:30, 05:30, 08:30, 11:30, 14:30, 17:30, 20:30, 23:30 (UTC+8)",
-    "schedule_7d_window": "2026-12-28 14:30 (UTC+8) -> 2027-01-01 23:30 (UTC+8)",
+    "schedule_7d_window": "2026-12-28 14:30 (UTC+8) -> 2027-01-02 23:30 (UTC+8)",
     "next_event_slots": "2026-12-28 14:30 (UTC+8) - Stage 2: Specialized Mission [Bhutan Outer Loop] | 2026-12-28 17:30 (UTC+8) - Stage 2: Specialized Mission [Bhutan Outer Loop] | 2026-12-28 20:30 (UTC+8) - Stage 2: Specialized Mission [Bhutan Outer Loop] | 2026-12-28 23:30 (UTC+8) - Stage 2: Specialized Mission [Bhutan Outer Loop] | 2026-12-29 02:30 (UTC+8) - Stage 2: Specialized Mission [Bhutan Outer Loop] | 2026-12-29 05:30 (UTC+8) - Stage 2: Specialized Mission [Bhutan Outer Loop] | 2026-12-29 08:30 (UTC+8) - Stage 2: Specialized Mission [Bhutan Outer Loop] | 2026-12-29 11:30 (UTC+8) - Stage 2: Specialized Mission [Bhutan Outer Loop]",
     "summary": "The elevation starts to build as the Specialized Climbers Challenge heads to Bhutan. Complete Stage 2 to unlock the Specialized Prevail helmet and get one step closer to the final climb of the challenge, the epic Col du Galibier. Route: Bhutan Outer Loop, 22.8km, 370m We've teamed up with Specialized to bring you the Specialized Climbers Challenge, running from 21 December to 17 January across Cal",
     "mission_url": "https://mywhooshinfo.com/events/mission/stage-2-specialized-mission",
-    "last_synced_utc": "2026-12-25T03:47:48Z"
+    "last_synced_utc": "2026-12-26T03:45:59Z"
   },
   {
     "mission_slug": "stage-3-specialized-mission",
@@ -105,8 +85,8 @@
     "status": "Upcoming",
     "from_date": "2027-01-04",
     "end_date": "2027-01-11",
-    "days_remaining": 17,
-    "starts_in_days": 10,
+    "days_remaining": 16,
+    "starts_in_days": 9,
     "stage_count": 1,
     "rewards": "Specialized S-Works Aethos (all three stages completed)",
     "linked_routes": "Col du Galibier, 36.3km, 758m",
@@ -117,6 +97,6 @@
     "next_event_slots": "",
     "summary": "The longest stage and the biggest climbing challenge await in France, on the epic Col du Galibier. Complete all three stages of the Specialized Climbers Challenge to add the lightest bike on MyWhoosh to your Garage: the S-Works Aethos. Route: Col du Galibier, 36.3km, 758m We've teamed up with Specialized to bring you the Specialized Climbers Challenge, running from 21 December to 17 January across",
     "mission_url": "https://mywhooshinfo.com/events/mission/stage-3-specialized-mission",
-    "last_synced_utc": "2026-12-25T03:47:48Z"
+    "last_synced_utc": "2026-12-26T03:45:59Z"
   }
 ]
